@@ -186,6 +186,8 @@ DLKM_PRIORITY_MODULES=(
     "mt6781-mt6366.ko"
     "fpc_fingerprint.ko"
     "gf_tee.ko"
+    "aw8622_haptic.ko"
+    "st21nfc.ko"
     "mtk_irtx_pwm.ko"
     "spidev.ko"
     "wlan_drv_gen4m_6781.ko"
