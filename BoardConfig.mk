@@ -5,7 +5,6 @@
 #
 
 DEVICE_PATH := device/xiaomi/sea
-KERNEL_PATH ?= device/xiaomi/sea-prebuilt
 
 BUILD_BROKEN_DUP_RULES := true
 
@@ -87,31 +86,15 @@ TARGET_OTA_ASSERT_DEVICE := sea,ocean
 # Display
 TARGET_SCREEN_DENSITY := 440
 
-# Kernel
-TARGET_KERNEL_SOURCE := $(KERNEL_PATH)/kernel-headers
-BOARD_USES_GENERIC_KERNEL_IMAGE := true
-TARGET_NO_KERNEL_OVERRIDE := true
+# Kernel (inline OSS Linux 6.6 - monolithic, no LKM/prebuilt)
+TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6781
+TARGET_KERNEL_CONFIG := sea_66_defconfig
+TARGET_KERNEL_CLANG_COMPILE := true
 BOARD_KERNEL_IMAGE_NAME := Image.gz
-
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-
-# Kernel (prebuilt)
-TARGET_FORCE_PREBUILT_KERNEL := true
-TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/kernel
-TARGET_PREBUILT_DTB := $(KERNEL_PATH)/dtb.img
-BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
-
-BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/system_dlkm/*.ko)
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/system_dlkm/modules.load))
-
-BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/vendor_dlkm/*.ko)
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_dlkm/modules.load))
-
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/vendor_ramdisk/*.ko)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_ramdisk/modules.load))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_ramdisk/modules.load.recovery))
-
-BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
+BOARD_KERNEL_SEPARATED_DTBO := true
+TARGET_KERNEL_DTB_NAME := mediatek/mt6781.dtb
+TARGET_KERNEL_DTBO_NAME := mediatek/sea.dtbo
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 131072
